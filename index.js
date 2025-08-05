@@ -9,14 +9,15 @@
 // les données country.name.includes(inputSearch.value) : OK
 // 6 - Avec la méthode Slice gérer le nombre de pays affichés
 // (inputRange.value): OK
-// 7 - Gérer les 3 boutons pour trier (méthode sort()) les pays :
-let croissant = document.getElementById("minToMax");
-let decroissant = document.getElementById("maxToMin");
-let alphabetic = document.getElementById("alphabetic");
-let rangeValue = document.getElementById("rangeValue");
-let display = document.getElementById("countries-container");
-let inputSearch = document.getElementById("inputSearch");
-let inputRange = document.getElementById("inputRange");
+// 7 - Gérer les 3 boutons pour trier (méthode sort()) les pays : OK
+
+const croissant = document.getElementById("minToMax");
+const decroissant = document.getElementById("maxToMin");
+const alphabetic = document.getElementById("alphabetic");
+const rangeValue = document.getElementById("rangeValue");
+const display = document.getElementById("countries-container");
+const inputSearch = document.getElementById("inputSearch");
+const inputRange = document.getElementById("inputRange");
 let countries = [];
 let displayedCountries = [];
 
@@ -38,12 +39,13 @@ function countriesDisplay(countriesToDisplay) {
     <img alt="${country.flags.alt}" src="${country.flags.png}">
     <h3>${country.name.common}</h3>
     <p>${country.capital[0]}</p>
-    <p>${country.population}</p>
+    <p>Population : ${country.population.toLocaleString()}</p>
     </div>
     `;
     })
     .join("");
 }
+
 inputSearch.addEventListener("input", (e) => {
   e.preventDefault();
   const input = e.target.value.toLowerCase();
@@ -52,11 +54,12 @@ inputSearch.addEventListener("input", (e) => {
   );
   countriesDisplay(filter);
 });
+
 function filterSearch() {
   inputRange.addEventListener("change", (e) => {
     const range = e.target.value;
-    displayedCountries = countries.slice(range, countries.length);
-    rangeValue.innerHTML = displayedCountries.length;
+    displayedCountries = countries.slice(0, inputRange.value);
+    rangeValue.innerHTML = inputRange.value;
     console.log(range);
     countriesDisplay(displayedCountries);
   });
